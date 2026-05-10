@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz 10 de Mayo - Mamá</title>
+    <style>
+        /* FONTO Y DISEÑO GENERAL */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #fdf0f0; /* Color crema suave */
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden; /* Importante para que las flores no den scroll */
+            position: relative;
+        }
+
+        /* CONTENEDOR DE LAS FLORES CAYENDO */
+        .flowers-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none; /* Las flores no bloquean los clics en la carta */
+            z-index: 0;
+        }
+
+        /* ESTILO DE CADA FLOR */
+        .flower-particle {
+            position: absolute;
+            color: #ff85a2; /* Color de las flores */
+            font-size: 24px;
+            opacity: 0.8;
+            top: -50px; /* Empiezan fuera de la pantalla */
+            animation: fall linear infinite;
+        }
+
+        /* ANIMACIÓN DE CAÍDA */
+        @keyframes fall {
+            0% {
+                top: -50px;
+                transform: translateX(0) rotate(0deg);
+                opacity: 0.8;
+            }
+            20% {
+                transform: translateX(20px) rotate(45deg);
+            }
+            40% {
+                transform: translateX(-20px) rotate(90deg);
+            }
+            60% {
+                transform: translateX(15px) rotate(135deg);
+            }
+            80% {
+                transform: translateX(-15px) rotate(180deg);
+                opacity: 0.5;
+            }
+            100% {
+                top: 100vh; /* Terminan al final de la pantalla */
+                transform: translateX(10px) rotate(225deg);
+                opacity: 0;
+            }
+        }
+
+        /* DIFERENTES TAMAÑOS Y VELOCIDADES PARA VARIAR */
+        /* Flores rápidas y pequeñas */
+        .flower-particle:nth-child(2n) { animation-duration: 5s; font-size: 18px; animation-delay: 1s; }
+        .flower-particle:nth-child(3n) { animation-duration: 7s; font-size: 20px; animation-delay: 2s; }
+        .flower-particle:nth-child(4n) { animation-duration: 6s; font-size: 22px; animation-delay: 0.5s; }
+        .flower-particle:nth-child(5n) { animation-duration: 8s; font-size: 16px; animation-delay: 3s; }
+
+        /* LA CARTA (Igual que antes pero con z-index alto) */
+        .card-container {
+            perspective: 1000px;
+            width: 300px;
+            height: 400px;
+            z-index: 10; /* La carta queda por encima de las flores */
+        }
+
+        .card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+
+        .card-container:hover .card, 
+        .card.open {
+            transform: rotateY(180deg);
+        }
+
+        .front, .back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        .front {
+            background-color: #ff85a2; /* Rosa vibrante */
+            color: white;
+        }
+
+        .back {
+            background-color: white;
+            color: #333;
+            transform: rotateY(180deg);
+            border: 2px solid #ff85a2;
+        }
+
+        h1 { font-size: 1.8rem; margin: 0 0 10px 0; }
+        h2 { color: #ff5c8a; margin: 0 0 10px 0; }
+        p { margin: 0 0 20px 0; line-height: 1.4; }
+    </style>
+</head>
+<body>
+
+    <div class="flowers-container">
+        <div class="flower-particle" style="left: 5%;">🌸</div>
+        <div class="flower-particle" style="left: 15%;">🌻</div>
+        <div class="flower-particle" style="left: 25%;"🌷></div>
+        <div class="flower-particle" style="left: 35%;">🌼</div>
+        <div class="flower-particle" style="left: 35%;">🌺</div>
+        <div class="flower-particle" style="left: 45%;">🌻
+        
+        </div>
+        <div class="flower-particle" style="left: 55%;">🌼</div>
+        <div class="flower-particle" style="left: 65%;">🌸</div>
+        <div class="flower-particle" style="left: 75%;">🌻</div>
+        <div class="flower-particle" style="left: 85%;">🌼</div>
+        <div class="flower-particle" style="left: 95%;">🌷</div>
+        <div class="flower-particle" style="left: 10%; animation-delay: 2.5s;">🌸</div>
+        <div class="flower-particle" style="left: 30%; animation-delay: 4s;">🌸</div>
+        <div class="flower-particle" style="left: 50%; animation-delay: 1.5s;">🌸</div>
+        <div class="flower-particle" style="left: 70%; animation-delay: 5s;">🌸</div>
+        <div class="flower-particle" style="left: 90%; animation-delay: 3s;">🌸</div>
+    </div>
+
+    <div class="card-container">
+        <div class="card" onclick="this.classList.toggle('open')">
+            <div class="front">
+                <h1>Para Mamá ❤️</h1>
+                <p>Haz clic o toca con tu dedo</p>
+                <div style="font-size: 50px;">✉️</div>
+            </div>
+            <div class="back">
+                <h2>¡Feliz Día!</h2>
+                <p>Gracias por ser la guía y el amor de mi vida, la madre perfecta, siempre estas cuando te necesito, te mereces todas las cosas bonitas que le pueden pasar a una persona en la vida..</p>
+                <div style="font-size: 40px;">🌸🌷🌹</div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
+
+
+
+
+
